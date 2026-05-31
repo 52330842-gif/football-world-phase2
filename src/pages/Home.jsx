@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import FootballBadge from '../components/FootballBadge'
+import TeamCard from '../components/TeamCard'
 import { teams } from '../data/teams'
 import { players } from '../data/players'
 import { matches } from '../data/matches'
@@ -11,6 +14,10 @@ const stats = [
 ]
 
 export default function Home() {
+  useEffect(() => {
+    document.title = 'Football World ⚽ | Home'
+  }, [])
+
   return (
     <>
       <section className="relative overflow-hidden">
@@ -22,11 +29,12 @@ export default function Home() {
           }}
         />
         <div className="hero-gradient relative px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-          <div className="mx-auto max-w-7xl animate-fade-up">
-            <span className="mb-6 inline-block rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold-400">
-              Welcome to Football World
-            </span>
-            <h1 className="max-w-3xl text-5xl font-extrabold leading-tight tracking-tight text-white md:text-6xl lg:text-7xl">
+          <div className="page-hero-lights" aria-hidden="true" />
+          <div className="page-hero-pitch opacity-40" aria-hidden="true" />
+
+          <div className="relative mx-auto max-w-7xl animate-fade-up">
+            <FootballBadge>Welcome to Football World</FootballBadge>
+            <h1 className="mt-8 max-w-3xl text-5xl font-extrabold leading-tight tracking-tight text-white drop-shadow-lg md:text-6xl lg:text-7xl">
               Discover the{' '}
               <span className="text-gradient">Beautiful Game</span>
             </h1>
@@ -42,6 +50,9 @@ export default function Home() {
               </Link>
               <Link to="/matches" className="btn-outline">
                 View Matches
+              </Link>
+              <Link to="/about" className="btn-outline">
+                About Project
               </Link>
             </div>
           </div>
@@ -78,14 +89,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {teams.slice(0, 5).map((team) => (
-              <div key={team.id} className="glass-card group rounded-2xl p-5 text-center transition-all hover:-translate-y-1 hover:border-pitch-400/30">
-                <img
-                  src={team.image}
-                  alt={team.name}
-                  className="mx-auto h-20 w-20 object-contain transition-transform group-hover:scale-110"
-                />
-                <p className="mt-3 text-sm font-bold text-white">{team.name}</p>
-              </div>
+              <TeamCard key={team.id} team={team} compact />
             ))}
           </div>
         </div>
