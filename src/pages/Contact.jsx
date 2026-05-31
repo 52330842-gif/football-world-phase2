@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import PageHeader from '../components/PageHeader'
+import DeveloperModal from '../components/DeveloperModal'
+import ContactIconRow from '../components/ContactIconRow'
 
 const initialForm = { name: '', email: '', message: '' }
 
@@ -21,6 +23,7 @@ export default function Contact() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [developerOpen, setDeveloperOpen] = useState(false)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -53,30 +56,13 @@ export default function Contact() {
         <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-5 animate-fade-up">
           <div className="lg:col-span-2">
             <div className="glass-card rounded-2xl p-8">
-              <h3 className="text-xl font-bold text-white">Contact Info</h3>
-              <ul className="mt-6 space-y-5 text-sm text-pitch-200/80">
-                <li className="flex items-start gap-3">
-                  <span className="mt-0.5 text-lg">📧</span>
-                  <div>
-                    <p className="font-semibold text-white">Email</p>
-                    <p>simon.boulos@footballworld.com</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-0.5 text-lg">🎓</span>
-                  <div>
-                    <p className="font-semibold text-white">Course</p>
-                    <p>CSCI390 — Web Programming</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-0.5 text-lg">👤</span>
-                  <div>
-                    <p className="font-semibold text-white">Developer</p>
-                    <p>Simon Boulos · ID: 52330842</p>
-                  </div>
-                </li>
-              </ul>
+              <h3 className="text-center text-xl font-bold text-white">Connect With Us</h3>
+              <p className="mt-2 text-center text-sm text-pitch-200/70">
+                Tap an icon to get in touch
+              </p>
+              <div className="mt-8">
+                <ContactIconRow onDeveloperClick={() => setDeveloperOpen(true)} />
+              </div>
             </div>
           </div>
 
@@ -150,6 +136,8 @@ export default function Contact() {
           </div>
         </div>
       </section>
+
+      <DeveloperModal open={developerOpen} onClose={() => setDeveloperOpen(false)} />
     </>
   )
 }
