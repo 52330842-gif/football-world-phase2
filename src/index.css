@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pitch-950: #041a0e;
+  --color-pitch-900: #0a2e18;
+  --color-pitch-800: #0f4524;
+  --color-pitch-700: #145c30;
+  --color-pitch-600: #1a733c;
+  --color-pitch-500: #228b4a;
+  --color-pitch-400: #34a85f;
+  --color-pitch-300: #6bc48a;
+  --color-pitch-200: #a8deb8;
+  --color-pitch-100: #d4f0dc;
+  --color-gold-400: #f5c542;
+  --color-gold-500: #e6b325;
+  --font-display: "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-display);
+  background: linear-gradient(160deg, var(--color-pitch-950) 0%, #0d1f14 40%, var(--color-pitch-900) 100%);
+  color: #f0fdf4;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 69, 36, 0.95) 0%,
+    rgba(4, 26, 14, 0.85) 50%,
+    rgba(10, 46, 24, 0.9) 100%
+  );
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #6bc48a, #f5c542);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-pitch-500 px-6 py-3 font-semibold text-white shadow-lg shadow-pitch-900/50 transition-all duration-300 hover:bg-pitch-400 hover:shadow-pitch-500/30 hover:-translate-y-0.5 active:translate-y-0;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-pitch-400/40 bg-white/5 px-6 py-3 font-semibold text-pitch-200 transition-all duration-300 hover:border-pitch-400 hover:bg-white/10 hover:-translate-y-0.5;
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/40 outline-none transition-all focus:border-pitch-400 focus:bg-white/8 focus:ring-2 focus:ring-pitch-500/30;
+}
+
+.section-title {
+  @apply text-3xl font-bold tracking-tight text-white md:text-4xl;
+}
+
+.section-subtitle {
+  @apply mt-2 text-base text-pitch-200/80 md:text-lg;
+}
