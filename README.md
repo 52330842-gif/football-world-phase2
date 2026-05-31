@@ -12,7 +12,7 @@ A modern, responsive football web application built with React. Explore top Euro
 
 ## Features
 
-- **5 pages:** Home, Teams, Players, Matches, Contact
+- **6 pages:** Home, About, Teams, Players, Matches, Contact
 - **Responsive design** — desktop and mobile (hamburger menu, card layouts, mobile match cards)
 - **Search & filter** on Teams and Players pages
 - **Contact form validation** with real-time error messages
@@ -72,7 +72,7 @@ football-world/
 ├── public/assets/       # Team & player images
 ├── src/
 │   ├── components/      # Navbar, Footer, Cards, Layout
-│   ├── pages/           # Home, Teams, Players, Matches, Contact
+│   ├── pages/           # Home, About, Teams, Players, Matches, Contact
 │   ├── data/            # teams.js, players.js, matches.js
 │   ├── App.jsx          # Router setup
 │   └── index.css        # Global styles & Tailwind
@@ -105,14 +105,17 @@ npm run build
 
 ## Screenshots
 
-> Add screenshots here after running the app:
->
-> 1. **Home page** — hero section with stats
-> 2. **Teams page** — card grid with search
-> 3. **Players page** — player cards
-> 4. **Matches page** — schedule table
-> 5. **Contact page** — validated form
-> 6. **Mobile view** — responsive hamburger menu
+Place screenshots in the `screenshots/` folder, then reference them here:
+
+| Page | Screenshot |
+|------|------------|
+| Home | `./screenshots/home.png` |
+| About | `./screenshots/about.png` |
+| Teams | `./screenshots/teams.png` |
+| Players | `./screenshots/players.png` |
+| Matches | `./screenshots/matches.png` |
+| Contact | `./screenshots/contact.png` |
+| Mobile | `./screenshots/mobile.png` |
 
 ---
 
