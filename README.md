@@ -121,8 +121,12 @@ Place screenshots in the `screenshots/` folder, then reference them here:
 
 ## Live Demo
 
-> Add your deployed URL here after deployment:
+> Deploy on Vercel after push, then add URL here:
 > `https://your-project.vercel.app`
+
+## Repository
+
+**GitHub:** [https://github.com/52330842-gif/football-world-phase2](https://github.com/52330842-gif/football-world-phase2)
 
 ---
 
